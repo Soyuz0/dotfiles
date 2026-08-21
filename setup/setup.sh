@@ -24,7 +24,7 @@ esac
 $UPDATE_CMD
 
 # Install core dependencies
-$INSTALL_CMD make ripgrep unzip git tmux neovim zsh fzf stow zoxide fd eza atuin fastfetch
+$INSTALL_CMD make ripgrep unzip git tmux neovim zsh fzf stow zoxide fd eza atuin fastfetch imagemagick pipx
 
 # Install OpenCode
 brew install anomalyco/tap/opencode || npm install -g opencode-ai
@@ -81,6 +81,11 @@ elif [ "$PACKAGE_MANAGER" = "brew" ]; then
     brew install rust
     cargo install grip-grab || true
 fi
+
+# Markdown previews in Neovim
+npm install -g --allow-scripts=tree-sitter-cli tree-sitter-cli@0.25.10
+npm install -g --allow-scripts=puppeteer @mermaid-js/mermaid-cli
+pipx install pylatexenc || true
 
 # Add cargo bin to PATH for current session if it exists
 if [ -d "$HOME/.cargo/bin" ]; then

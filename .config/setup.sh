@@ -39,6 +39,7 @@ if [ "$PACKAGE_MANAGER" = "brew" ]; then
         dust \
         gh \
         lazygit \
+        imagemagick \
         yq \
         wget \
         watch \
@@ -117,6 +118,7 @@ elif [ "$PACKAGE_MANAGER" = "apt" ]; then
         btop \
         fd-find \
         pipx \
+        imagemagick \
         wget \
         gcc \
         npm \
@@ -186,6 +188,11 @@ elif [ "$PACKAGE_MANAGER" = "apt" ]; then
         rm -f /tmp/JetBrainsMono.tar.xz
     fi
 fi
+
+# Markdown previews in Neovim
+npm install -g --allow-scripts=tree-sitter-cli tree-sitter-cli@0.25.10
+npm install -g --allow-scripts=puppeteer @mermaid-js/mermaid-cli
+pipx install pylatexenc || true
 
 # ── Clone dotfiles if not exists ─────────────────────────────────────────────
 DOTFILES_DIR="${XDG_CONFIG_HOME:-$HOME/dotfiles}"
