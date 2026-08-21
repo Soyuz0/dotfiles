@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+verify_neovim_version() {
+    local version major minor
+    read -r _ version < <(nvim --version)
+    IFS='.' read -r major minor _ <<< "${version#v}"
+
+    if [[ ! "$major" =~ ^[0-9]+$ || ! "$minor" =~ ^[0-9]+$ ]] || (( major == 0 && minor < 12 )); then
+        echo "Neovim 0.12 or newer is required; found ${version:-unknown}."
+        exit 1
+    fi
+
+    echo "Neovim $version installed."
+}
+
 # Detect OS
 OS="$(uname -s)"
 case "$OS" in
@@ -23,8 +36,21 @@ esac
 # Update package list
 $UPDATE_CMD
 
+# Ubuntu's default repository can lag behind the required Neovim version.
+if [ "$PACKAGE_MANAGER" = "apt" ]; then
+    sudo apt install -y software-properties-common
+    sudo add-apt-repository ppa:neovim-ppa/unstable -y
+    sudo apt update
+fi
+
 # Install core dependencies
 $INSTALL_CMD make ripgrep unzip git tmux neovim zsh fzf stow zoxide fd eza atuin fastfetch imagemagick pipx
+
+# `brew install` does not upgrade an already-installed formula.
+if [ "$PACKAGE_MANAGER" = "brew" ]; then
+    brew upgrade neovim
+fi
+verify_neovim_version
 
 # Install OpenCode
 brew install anomalyco/tap/opencode || npm install -g opencode-ai
@@ -50,8 +76,6 @@ fi
 
 # Handle Python and Node installation
 if [ "$PACKAGE_MANAGER" = "apt" ]; then
-    sudo add-apt-repository ppa:neovim-ppa/unstable -y || true
-    sudo apt update
     sudo apt install -y python3.10-venv npm gcc xclip cargo
     
     # Install grip-grab (gg) via cargo for pymple.nvim
@@ -83,7 +107,11 @@ elif [ "$PACKAGE_MANAGER" = "brew" ]; then
 fi
 
 # Markdown previews in Neovim
-npm install -g --allow-scripts=tree-sitter-cli tree-sitter-cli@0.25.10
+if [ "$PACKAGE_MANAGER" = "brew" ]; then
+    brew install tree-sitter-cli
+else
+    cargo install --locked tree-sitter-cli --version '^0.26'
+fi
 npm install -g --allow-scripts=puppeteer @mermaid-js/mermaid-cli
 pipx install pylatexenc || true
 

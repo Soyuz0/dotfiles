@@ -155,6 +155,9 @@ brew update
 brew upgrade
 ```
 
+The setup scripts install the latest package-manager release and require
+Neovim 0.12 or newer.
+
 ### Check SketchyBar Status
 ```bash
 brew services list | grep sketchybar

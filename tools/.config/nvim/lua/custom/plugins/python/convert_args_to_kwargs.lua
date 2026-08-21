@@ -1,5 +1,3 @@
-local ts_utils = require 'nvim-treesitter.ts_utils'
-
 local function get_root(buffer)
   local parser = vim.treesitter.get_parser(buffer, 'python')
   local tree = parser:parse()[1]

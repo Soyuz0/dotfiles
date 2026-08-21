@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+verify_neovim_version() {
+    local version major minor
+    read -r _ version < <(nvim --version)
+    IFS='.' read -r major minor _ <<< "${version#v}"
+
+    if [[ ! "$major" =~ ^[0-9]+$ || ! "$minor" =~ ^[0-9]+$ ]] || (( major == 0 && minor < 12 )); then
+        echo "Neovim 0.12 or newer is required; found ${version:-unknown}."
+        exit 1
+    fi
+
+    echo "Neovim $version installed."
+}
+
 # Detect OS
 OS="$(uname -s)"
 case "$OS" in
@@ -46,6 +59,10 @@ if [ "$PACKAGE_MANAGER" = "brew" ]; then
         gnu-sed \
         pipx \
         atuin
+
+    # `brew install` does not upgrade an already-installed formula.
+    brew upgrade neovim
+    verify_neovim_version
 
     # Check for Xcode Command Line Tools
     if ! xcode-select -p &>/dev/null; then
@@ -121,9 +138,12 @@ elif [ "$PACKAGE_MANAGER" = "apt" ]; then
         imagemagick \
         wget \
         gcc \
+        cargo \
         npm \
         xclip \
         python3.10-venv
+
+    verify_neovim_version
 
     # fd-find installs as 'fdfind' -- symlink to 'fd'
     mkdir -p "$HOME/.local/bin"
@@ -190,7 +210,11 @@ elif [ "$PACKAGE_MANAGER" = "apt" ]; then
 fi
 
 # Markdown previews in Neovim
-npm install -g --allow-scripts=tree-sitter-cli tree-sitter-cli@0.25.10
+if [ "$PACKAGE_MANAGER" = "brew" ]; then
+    brew install tree-sitter-cli
+else
+    cargo install --locked tree-sitter-cli --version '^0.26'
+fi
 npm install -g --allow-scripts=puppeteer @mermaid-js/mermaid-cli
 pipx install pylatexenc || true
 
