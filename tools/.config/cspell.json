@@ -8,5 +8,29 @@
       "addWords": true
     }
   ],
-  "dictionaries": ["custom-words"]
+  "dictionaries": ["custom-words"],
+  "patterns": [
+    {
+      "name": "markdown-latex-display",
+      "pattern": "/\\$\\$[^]*?\\$\\$/g"
+    },
+    {
+      "name": "markdown-latex-inline",
+      "pattern": "/(?<!\\$)\\$(?!\\$)[^\\n$]+\\$(?!\\$)/g"
+    },
+    {
+      "name": "markdown-latex-brackets",
+      "pattern": "/\\\\\\[[^]*?\\\\\\]/g"
+    }
+  ],
+  "languageSettings": [
+    {
+      "languageId": "markdown,mdx",
+      "ignoreRegExpList": [
+        "markdown-latex-display",
+        "markdown-latex-inline",
+        "markdown-latex-brackets"
+      ]
+    }
+  ]
 }

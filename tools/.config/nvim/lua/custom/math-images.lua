@@ -43,18 +43,28 @@ local function foreground()
   return '#ffffff'
 end
 
+local function background()
+  local ok, highlight = pcall(vim.api.nvim_get_hl, 0, { name = 'Normal' })
+  if ok and highlight.bg then
+    return string.format('#%06x', highlight.bg)
+  end
+  return '#000000'
+end
+
 local function prepare(entries)
   local color = foreground()
+  local background_color = background()
   local directory = cache_dir()
   local prepared = {}
 
   for _, entry in ipairs(entries) do
     local font_size = config.display_font_size
-    local hash = vim.fn.sha256(table.concat({ 'mitex-0.2.7', entry.math, font_size, config.dpi, color }, '|'))
+    local hash = vim.fn.sha256(table.concat({ 'mitex-0.2.7', entry.math, font_size, config.dpi, color, background_color }, '|'))
     local path = directory .. '/' .. hash .. '.png'
     prepared[#prepared + 1] = vim.tbl_extend('force', entry, {
       font_size = font_size,
       color = color,
+      background = background_color,
       hash = hash,
       path = path,
       cached = uv.fs_stat(path) ~= nil,
@@ -143,10 +153,11 @@ local function compile(bufnr, entries, uncached, generation)
     source[#source + 1] = string.format(
       [[
 #import "@preview/mitex:0.2.7": *
-#set page(width: auto, height: auto, margin: (x: 0.3em, y: 0.2em), fill: none)
+#set page(width: auto, height: auto, margin: (x: 0.3em, y: 0.2em), fill: rgb("%s"))
 #set text(size: %spt, fill: rgb("%s"))
 #mitex(`%s`)
 ]],
+      entry.background,
       entry.font_size,
       entry.color,
       entry.math
