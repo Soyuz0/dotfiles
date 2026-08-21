@@ -2,14 +2,32 @@ return {
   {
     'MeanderingProgrammer/render-markdown.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' },
-    ---@module 'render-markdown'
-    ---@type render.md.UserConfig
     opts = {
       latex = {
         enabled = true,
-        converter = { 'latex2text' },
+        converter = { vim.fn.expand '~/.local/bin/latex2text' },
+        inline = true,
+        block = false,
       },
     },
+  },
+  {
+    'sunbluesome/mathpng.nvim',
+    commit = 'd422e51ecc813249361cdf3d99b7fcd67a03841c',
+    dependencies = { '3rd/image.nvim' },
+    ft = { 'markdown' },
+    keys = {
+      {
+        '<leader>pm',
+        function()
+          require('custom.math-images').toggle()
+        end,
+        desc = 'Toggle display math images',
+      },
+    },
+    config = function()
+      require('custom.math-images').setup()
+    end,
   },
   {
     '3rd/image.nvim',

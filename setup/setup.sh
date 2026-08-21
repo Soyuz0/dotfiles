@@ -94,7 +94,7 @@ elif [ "$PACKAGE_MANAGER" = "brew" ]; then
 
     echo "Xcode Command Line Tools detected at $(xcode-select -p)"
 
-    brew install python@3.10 node gcc
+    brew install python@3.10 node gcc typst
     
     # Install gnu-sed (required by pymple.nvim)
     echo "Installing gnu-sed..."

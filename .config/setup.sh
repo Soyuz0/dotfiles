@@ -42,6 +42,7 @@ if [ "$PACKAGE_MANAGER" = "brew" ]; then
         git-lfs \
         tmux \
         neovim \
+        typst \
         zsh \
         fzf \
         stow \
