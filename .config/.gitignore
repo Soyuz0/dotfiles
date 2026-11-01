@@ -1,4 +1,6 @@
 pypoetry/
 rift/state.json
+rift/state.ron
+rift/state.ron.*
 btop/themes/
 atuin/atuin-receipt.json

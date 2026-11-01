@@ -1,1 +1,4 @@
-theme = tokyonight_moon
+theme = TokyoNight Moon
+background-opacity = 0.92
+background-opacity-cells = true
+unfocused-split-opacity = 0.95

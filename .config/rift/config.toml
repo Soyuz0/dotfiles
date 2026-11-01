@@ -7,9 +7,9 @@
 #   AeroSpace M-Z -> Rift 18-31 (M=18, N=19, O=20, P=21, Q=22, R=23, S=24, T=25, U=26, V=27, W=28, X=29, Y=30, Z=31)
 
 [settings]
-animate = true
-animation_duration = 0.2
-animation_fps = 60.0
+animate = false
+animation_duration = 0.15
+animation_fps = 100.0
 
 # Mouse behavior (matches AeroSpace on-focused-monitor-changed = move-mouse)
 mouse_follows_focus = false
@@ -48,6 +48,7 @@ master_side = "left"
 new_window_placement = "master"
 
 [settings.layout.scrolling]
+animate = false
 column_width_ratio = 0.7
 min_column_width_ratio = 0.3
 max_column_width_ratio = 0.9
@@ -242,5 +243,5 @@ comb1 = "Alt + Shift"
 # Restore state
 "Alt + Ctrl + R" = { exec = ["/bin/bash", "-c", "$HOME/.config/rift/restore-state.sh"] }
 
-# Debug
-"Alt + Shift + D" = "debug"
+# Debug disabled: Alt + Shift + D moves the window to workspace D above.
+# "Alt + Shift + D" = "debug"

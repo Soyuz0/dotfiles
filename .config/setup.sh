@@ -44,6 +44,7 @@ if [ "$PACKAGE_MANAGER" = "brew" ]; then
         watch \
         gnu-sed \
         pipx \
+        uv \
         atuin
 
     # Check for Xcode Command Line Tools
@@ -172,6 +173,12 @@ elif [ "$PACKAGE_MANAGER" = "apt" ]; then
     if ! command -v atuin &>/dev/null; then
         echo "Installing atuin..."
         curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+    fi
+
+    # ── uv via official install script ──────────────────────────────────────
+    if ! command -v uv &>/dev/null; then
+        echo "Installing uv..."
+        curl --proto '=https' --tlsv1.2 -LsSf https://astral.sh/uv/install.sh | sh
     fi
 
     # ── Nerd Font (manual download for Linux) ────────────────────────────────

@@ -83,6 +83,14 @@ tcode() {
   command opencode "$@"
 }
 
+tpi() {
+  local sidebar_bin="$HOME/.config/tmux/plugins/tmux-agent-sidebar/bin/tmux-agent-sidebar"
+  if [ -n "$TMUX" ] && [ -x "$sidebar_bin" ]; then
+    "$sidebar_bin" toggle "$(tmux display -p '#{window_id}')" "$(pwd)"
+  fi
+  command pi "$@"
+}
+
 tcc() {
   local sidebar_bin="$HOME/.config/tmux/plugins/tmux-agent-sidebar/bin/tmux-agent-sidebar"
   if [ -n "$TMUX" ] && [ -x "$sidebar_bin" ]; then
