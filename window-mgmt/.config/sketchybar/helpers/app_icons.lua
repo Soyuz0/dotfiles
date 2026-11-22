@@ -5,6 +5,8 @@ return {
     ["Zen Browser"] = ":firefox:",
     ["Ghostty"] = ":terminal:",
     ["ghostty"] = ":terminal:",
+    ["T3 Code"] = ":t3_code:",
+    ["T3 Code (Beta)"] = ":t3_code:",
     ["Beeper"] = ":messages:",
     ["Beeper Desktop"] = ":messages:",
     ["TextEdit"] = ":notes:",
@@ -72,6 +74,7 @@ return {
     ["音乐"] = ":music:",
     ["Plexamp"] = ":music:",
     ["Plezy"] = ":plex:",
+    ["Plezy 2"] = ":plex:",
     ["Overcast"] = ":overcast:",
     ["League of Legends"] = ":league_of_legends:",
     ["Tor Browser"] = ":tor_browser:",
@@ -230,4 +233,3 @@ return {
     ["Windows App"] = ":windows_app:",
     ["default"] = ":default:"
 }
-  

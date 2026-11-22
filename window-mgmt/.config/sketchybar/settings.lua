@@ -43,7 +43,7 @@ return {
         corner_radius = 6
     },
 
-    icons = "sketchybar-app-font:Regular:16.0", -- alternatively available: NerdFont
+    icons = "sketchybar-app-font-t3:Regular:16.0", -- Original app font plus the official T3 wordmark
 
     font = {
         text = "FiraCode Nerd Font Mono", -- Used for text

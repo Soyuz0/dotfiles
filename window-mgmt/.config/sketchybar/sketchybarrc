@@ -1,5 +1,7 @@
 #!/usr/bin/env lua
 
+io.stdout:setvbuf("line")
+
 -- Determine the configuration directory
 local config_dir = os.getenv("HOME") .. "/.config/sketchybar"
 

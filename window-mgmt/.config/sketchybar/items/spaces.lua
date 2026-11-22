@@ -9,12 +9,13 @@ sbar.add("event", "aerospace_workspace_change")
 local spaces = {}
 local workspace_colors = {}
 
--- All letter workspaces A-Z
-local all_workspaces = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
+-- Include numbered workspaces used by AeroSpace as well as A-Z.
+local all_workspaces = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
 
--- Assign fixed colors to each workspace letter
+-- Preserve the existing letter colors when adding numbered workspaces.
 for i, workspace in ipairs(all_workspaces) do
-    workspace_colors[workspace] = colors.rainbow[((i - 1) % #colors.rainbow) + 1]
+    local color_index = tonumber(workspace) and i or (i - 9)
+    workspace_colors[workspace] = colors.rainbow[((color_index - 1) % #colors.rainbow) + 1]
 end
 
 for _, workspace in ipairs(all_workspaces) do

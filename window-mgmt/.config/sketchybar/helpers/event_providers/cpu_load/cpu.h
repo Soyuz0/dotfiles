@@ -16,6 +16,7 @@ struct cpu {
 };
 
 static inline void cpu_init(struct cpu* cpu) {
+  *cpu = (struct cpu){0};
   cpu->host = mach_host_self();
   cpu->count = HOST_CPU_LOAD_INFO_COUNT;
   cpu->has_prev_load = false;
@@ -42,15 +43,12 @@ static inline void cpu_update(struct cpu* cpu) {
     uint32_t delta_idle = cpu->load.cpu_ticks[CPU_STATE_IDLE]
                           - cpu->prev_load.cpu_ticks[CPU_STATE_IDLE];
 
-    cpu->user_load = (double)delta_user / (double)(delta_system
-                                                     + delta_user
-                                                     + delta_idle) * 100.0;
-
-    cpu->sys_load = (double)delta_system / (double)(delta_system
-                                                      + delta_user
-                                                      + delta_idle) * 100.0;
-
-    cpu->total_load = cpu->user_load + cpu->sys_load;
+    uint64_t delta_total = (uint64_t)delta_system + delta_user + delta_idle;
+    if (delta_total > 0) {
+      cpu->user_load = (double)delta_user / delta_total * 100.0;
+      cpu->sys_load = (double)delta_system / delta_total * 100.0;
+      cpu->total_load = cpu->user_load + cpu->sys_load;
+    }
   }
 
   cpu->prev_load = cpu->load;
