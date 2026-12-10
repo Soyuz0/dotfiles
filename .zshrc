@@ -102,13 +102,19 @@ tcc() {
 
 source ~/.config/scripts/new_session.sh
 
+# Run from a folder holding one bare repo (*.git): ~/deepkeep-repo/deepkeep-monorepo, ~/deepkeep-repo/sentinel or ~/deepkeep-repo/cyber-demos.
 create_branch() {
   local name="$1"
   local base="${2:-main}"
   local wt="${name//\//_}"
   local branch="ron/$name"
+  local repos=( *.git(N/) )
 
-  git --git-dir=deepkeep-sentinel.git worktree add \
+  if (( ${#repos} != 1 )); then
+    echo "create_branch: run it from a folder with exactly one bare repo (*.git), e.g. ~/deepkeep-repo/deepkeep-monorepo, ~/deepkeep-repo/sentinel or ~/deepkeep-repo/cyber-demos" >&2
+    return 1
+  fi
+  git --git-dir="${repos[1]}" worktree add \
     "$wt" \
     -b "$branch" \
     "$base"
@@ -124,3 +130,6 @@ eval "$(atuin init zsh)"
 
 # PATH
 export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$PATH"
+
+# opencode
+export PATH=/Users/ronlangberg/.opencode/bin:$PATH

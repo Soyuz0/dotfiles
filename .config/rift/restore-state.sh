@@ -8,4 +8,6 @@ if [[ ! -s "$STATE_FILE" ]]; then
     exit 1
 fi
 
-exec "$HOME/.local/bin/rift-cli" execute load-layout "$STATE_FILE" --scope space
+# The Homebrew CLI expects a different snapshot schema than the running Rift.
+# Let Rift read its own snapshot rather than parsing it in the CLI first.
+exec /usr/bin/python3 "$HOME/.config/rift/restore-layout.py" "$STATE_FILE"

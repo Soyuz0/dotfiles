@@ -49,7 +49,7 @@ new_window_placement = "master"
 
 [settings.layout.scrolling]
 animate = false
-column_width_ratio = 0.7
+column_width_ratio = 0.75
 min_column_width_ratio = 0.3
 max_column_width_ratio = 0.9
 alignment = "center"

@@ -17,8 +17,8 @@ new_session() {
   fi
 
   local session_name="$second_part"
-  local sentinel_dir="$HOME/deepkeep-repo/sentinel"
-  local main_dir="$sentinel_dir/deepkeep-sentinel-main"
+  local monorepo_dir="$HOME/deepkeep-repo/deepkeep-monorepo"
+  local main_dir="$monorepo_dir/deepkeep-main"
 
   # 1. Pull main branch -- abort on any failure
   echo "Pulling main branch in $main_dir ..."
@@ -27,21 +27,21 @@ new_session() {
     return 1
   fi
 
-  # 2. Create branch (must run from sentinel dir)
+  # 2. Create branch (must run from the monorepo directory)
   echo "Creating branch ron/$input ..."
-  if ! (cd "$sentinel_dir" && create_branch "$input"); then
+  if ! (cd "$monorepo_dir" && create_branch "$input"); then
     echo "ERROR: create_branch failed. Aborting." >&2
     return 1
   fi
 
   # Worktree folder name matches create_branch logic: slashes become underscores
   local wt_folder="${input//\//_}"
-  local branch_dir="$sentinel_dir/$wt_folder"
+  local branch_dir="$monorepo_dir/$wt_folder"
 
   # Packages subdir: replace hyphens with slashes in the first part
   local pkg_subdir
   pkg_subdir="$(echo "$first_part" | tr '-' '/')"
-  local pkg_dir="$branch_dir/packages/$pkg_subdir"
+  local pkg_dir="$branch_dir/src/packages/sentinel/packages/$pkg_subdir"
 
   echo "Creating tmux session '$session_name' ..."
 
