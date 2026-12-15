@@ -1,4 +1,4 @@
-"""Add the official T3 wordmark without changing the original app font.
+"""Add the official T3 and OpenBot marks without changing the original app font.
 
 Run with python3 after updating sketchybar-app-font. Requires fontTools.
 """
@@ -17,35 +17,42 @@ from fontTools.ttLib.tables.otTables import Ligature
 
 fonts = Path.home() / "Library/Fonts"
 font = TTFont(fonts / "sketchybar-app-font.ttf")
-svg = ET.parse(Path(__file__).with_name("t3_code.svg"))
-path = next(p.attrib["d"] for p in svg.getroot() if p.get("fill") == "white")
 
-# Keep only the lettering, sized like the other app glyphs.
-bounds = BoundsPen(None)
-parse_path(path, bounds)
-x_min, y_min, x_max, y_max = bounds.bounds
-em = font["head"].unitsPerEm
-scale = em / (x_max - x_min)
-bottom = (em - (y_max - y_min) * scale) / 2
-pen = TTGlyphPen(None)
-transform = (scale, 0, 0, -scale, -x_min * scale, bottom + y_max * scale)
-parse_path(path, TransformPen(Cu2QuPen(pen, max_err=0.5, reverse_direction=True), transform))
 
-name = ":t3_code:"
-font.setGlyphOrder(font.getGlyphOrder() + [name])
-font["glyf"][name] = pen.glyph()
-font["hmtx"][name] = font["hmtx"][":terminal:"]
-for table in font["cmap"].tables:
-    if table.isUnicode():
-        table.cmap[0xF0000 if table.format == 12 else 0xEFFF] = name
+def add_mark(name, filename, fills, codepoint, fallback):
+    svg = ET.parse(Path(__file__).with_name(filename))
+    paths = [p.attrib["d"] for p in svg.getroot() if p.get("fill") in fills]
+    # OpenBot's square and eyes have opposite winding, making the eyes cutouts.
+    bounds = BoundsPen(None)
+    for path in paths:
+        parse_path(path, bounds)
+    x_min, y_min, x_max, y_max = bounds.bounds
+    em = font["head"].unitsPerEm
+    scale = em / max(x_max - x_min, y_max - y_min)
+    bottom = (em - (y_max - y_min) * scale) / 2
+    pen = TTGlyphPen(None)
+    transform = (scale, 0, 0, -scale, -x_min * scale, bottom + y_max * scale)
+    for path in paths:
+        parse_path(path, TransformPen(Cu2QuPen(pen, max_err=0.5, reverse_direction=True), transform))
 
-cmap = font.getBestCmap()
-ligature = Ligature()
-ligature.LigGlyph = name
-ligature.Component = [cmap[ord(char)] for char in name[1:]]
-ligature.CompCount = len(name)
-subtable = font["GSUB"].table.LookupList.Lookup[0].SubTable[0]
-subtable.ligatures[cmap[ord(":")]].append(ligature)
+    font.setGlyphOrder(font.getGlyphOrder() + [name])
+    font["glyf"][name] = pen.glyph()
+    font["hmtx"][name] = font["hmtx"][":terminal:"]
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap[codepoint if table.format == 12 else fallback] = name
+
+    cmap = font.getBestCmap()
+    ligature = Ligature()
+    ligature.LigGlyph = name
+    ligature.Component = [cmap[ord(char)] for char in name[1:]]
+    ligature.CompCount = len(name)
+    subtable = font["GSUB"].table.LookupList.Lookup[0].SubTable[0]
+    subtable.ligatures[cmap[ord(":")]].append(ligature)
+
+
+add_mark(":t3_code:", "t3_code.svg", {"white"}, 0xF0000, 0xEFFF)
+add_mark(":openbot:", "openbot.svg", {"#D6ADF2", "#040007"}, 0xF0001, 0xEFFE)
 
 family = "sketchybar-app-font-t3"
 names = {1: family, 2: "Regular", 3: family, 4: family, 6: family}

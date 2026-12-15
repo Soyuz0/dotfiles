@@ -7,6 +7,7 @@ return {
     ["ghostty"] = ":terminal:",
     ["T3 Code"] = ":t3_code:",
     ["T3 Code (Beta)"] = ":t3_code:",
+    ["OpenBot"] = ":openbot:",
     ["Beeper"] = ":messages:",
     ["Beeper Desktop"] = ":messages:",
     ["TextEdit"] = ":notes:",
