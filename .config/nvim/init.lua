@@ -235,9 +235,9 @@ end
 -- logs time spent per client during shutdown
 vim.api.nvim_create_autocmd('VimLeavePre', {
   callback = function()
-    for _, client in ipairs(vim.lsp.get_active_clients()) do
+    for _, client in ipairs(vim.lsp.get_clients()) do
       if client.name == 'pyright' then
-        client.stop(false) -- non-blocking stop
+        client:stop(false) -- non-blocking stop
       end
     end
   end,
@@ -962,8 +962,30 @@ require('lazy').setup({
   },
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
+    branch = 'master', -- config uses the pre-rewrite API (nvim-treesitter.configs)
     build = ':TSUpdate',
     main = 'nvim-treesitter.configs', -- Sets main module to use for opts
+    init = function()
+      -- The master branch registers handlers with `all = false`, which newer Neovim ignores:
+      -- captures now arrive as node lists. Unwrap them so those handlers keep working.
+      local query = vim.treesitter.query
+      for _, name in ipairs { 'add_predicate', 'add_directive' } do
+        local add = query[name]
+        query[name] = function(id, handler, opts)
+          if type(opts) == 'table' and opts.all == false then
+            local inner = handler
+            handler = function(match, ...)
+              local single = {}
+              for capture, nodes in pairs(match) do
+                single[capture] = type(nodes) == 'table' and nodes[#nodes] or nodes
+              end
+              return inner(single, ...)
+            end
+          end
+          return add(id, handler, opts)
+        end
+      end
+    end,
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
     opts = {
       ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'python' },

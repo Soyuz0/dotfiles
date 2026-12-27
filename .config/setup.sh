@@ -86,8 +86,8 @@ if [ "$PACKAGE_MANAGER" = "brew" ]; then
     # Cargo tools (requires rust)
     if command -v cargo &>/dev/null; then
         echo "Installing cargo tools..."
-        cargo install gg-search   # gg - fast ripgrep alternative
-        cargo install tuicr       # code review TUI
+        cargo install --root "$HOME/.local" grip-grab   # gg - fast ripgrep alternative
+        cargo install --root "$HOME/.local" tuicr       # code review TUI
     fi
 
 # ── Linux (apt) ──────────────────────────────────────────────────────────────
