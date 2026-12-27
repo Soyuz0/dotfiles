@@ -6,3 +6,7 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+
+# Machine-specific settings (GitHub login helper etc.), not tracked.
+[include]
+	path = ~/.gitconfig.local
