@@ -17,6 +17,8 @@ focus_follows_mouse = false
 mouse_hides_on_focus = false
 
 hot_reload = true
+# Manage spaces from startup instead of waiting for Alt + Grave.
+default_disable = false
 run_on_start = []
 auto_focus_blacklist = []
 
